@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meine KI herunterladen</title>
+<meta name="claude:search" content="Download-Seite für das Spiel Meine KI, ein 3D-Aufbauspiel, in dem man PCs baut und eine eigene KI groß macht. Zwei große Knöpfe laden den Windows-Installer und die Android-APK, dazu gibt es Bilder aus dem Spiel, eine Installationsanleitung, Versionen, häufige Fragen, Impressum und Datenschutz. Dunkles Design mit blauem Licht, ähnlich einer Spiele-Landingpage.">
+<meta name="description" content="Meine KI: Bau PCs in deiner Garage, stell deine eigene KI online und mach daraus eine Firma. Kostenlos für Windows und Android.">
+<meta property="og:title" content="Meine KI">
+<meta property="og:description" content="Bau PCs, trainier deine eigene KI und bau dein Imperium auf. Kostenlos für Windows und Android.">
+<meta property="og:image" content="https://gamerpaul26.github.io/halle.webp">
+<link rel="icon" href="favicon.png">
+<style>
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(barlow-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(barlow-condensed-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#0a0f15;--fl:#111a24;--fl2:#162231;--ink:#e9eff4;--leise:#93a5b4;--linie:#22313f;--blau:#4aa3ff;--glow:rgba(74,163,255,.35)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:14px}h3{font-size:24px}
+a{color:var(--blau)}p{margin:0 0 12px}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(48px,8vw,88px) 0}
+.leise{color:var(--leise)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+:focus-visible{outline:3px solid var(--blau);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.kopf{position:sticky;top:0;z-index:5;background:rgba(10,15,21,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--linie)}
+.kopf .w{display:flex;align-items:center;gap:16px;min-height:60px}
+.marke{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 22px "Barlow Condensed",sans-serif}
+.marke img{width:32px;height:32px;border-radius:8px}
+.kopf nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto}
+.kopf nav a{color:var(--leise);text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;font-weight:600}
+.kopf nav a:hover{color:var(--ink);background:var(--fl)}
+@media(max-width:600px){.kopf nav a:not(.dl){display:none}}
+</style>
+<header class="kopf"><div class="w">
+  <a class="marke" href="#top"><img src="icon.png" alt="">Meine KI</a>
+  <nav><a href="#bilder">Bilder</a><a href="#spiel">Das Spiel</a><a href="#installieren">Installieren</a><a href="#fragen">Fragen</a><a class="dl" href="#top">Download</a></nav>
+</div></header>
+
+<style>
+.held{background:radial-gradient(ellipse 60% 70% at 75% 50%,rgba(74,163,255,.2),transparent 70%),linear-gradient(180deg,#0d1621,var(--bg));border-bottom:1px solid var(--linie);overflow:hidden;padding:0}
+.held .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,60px);align-items:center;padding-top:clamp(40px,7vw,80px);padding-bottom:clamp(44px,7vw,80px)}
+.held h1{font-size:clamp(56px,9vw,104px);letter-spacing:-.01em}
+.held .satz{font-size:clamp(18px,2.1vw,21px);max-width:34em;margin:18px 0 28px;color:#c9d6e0}
+.knoepfe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px}
+.knopf{display:flex;flex-direction:column;gap:2px;padding:16px 20px;border-radius:14px;text-decoration:none;color:#fff;background:var(--fl2);border:1px solid #2a3c50;min-height:76px;justify-content:center;transition:transform .15s,background .15s}
+.knopf b{font:600 21px/1.15 "Barlow Condensed",sans-serif;display:flex;align-items:center;gap:10px}
+.knopf b svg{width:22px;height:22px;flex:none}
+.knopf small{color:#b7c6d3;font-size:14px}
+.knopf:hover{transform:translateY(-2px);background:#1c2b3d}
+.knopf.haupt{background:var(--blau);border-color:var(--blau);color:#04121f;box-shadow:0 10px 36px var(--glow)}
+.knopf.haupt small{color:#0b2a47}
+.knopf.haupt:hover{background:#6bb5ff}
+.gratis{margin-top:16px;font-size:15px}
+.schirm{position:relative;border-radius:16px;overflow:hidden;border:1px solid #2a3c50;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(74,163,255,.18)}
+.schirm img{display:block;width:100%;height:auto;aspect-ratio:1600/750;object-fit:cover}
+@media(max-width:860px){.held .w{grid-template-columns:1fr}.schirm{order:-1}}
+@media(max-width:460px){.knoepfe{grid-template-columns:1fr}}
+</style>
+<section class="held" id="top"><div class="w">
+  <div>
+    <h1>Meine KI</h1>
+    <p class="satz">Bau in deiner Garage PCs, stell deine eigene KI online und mach daraus eine Firma, vom leeren Holzregal bis zum Rechenzentrum am Meer.</p>
+    <div class="knoepfe">
+      <a class="knopf haupt" id="k-win" href="https://github.com/Gamerpaul26/meine-ki-pc/releases/latest/download/Meine-KI-Installer.exe">
+        <b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.2 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>Für Windows herunterladen</b>
+        <small>Version <span class="v-win">1.3.1</span> · Installer, <span class="s-win">69</span> MB</small>
+      </a>
+      <a class="knopf" id="k-android" href="https://github.com/Gamerpaul26/meine-ki/releases/latest/download/Meine-KI.apk">
+        <b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 9h9.6c.7 0 1.2.5 1.2 1.2v6.6c0 .7-.5 1.2-1.2 1.2h-.8v2.4a1.2 1.2 0 0 1-2.4 0V18h-3.2v2.4a1.2 1.2 0 0 1-2.4 0V18h-.8c-.7 0-1.2-.5-1.2-1.2v-6.6C6 9.5 6.5 9 7.2 9zM4 9.4a1.2 1.2 0 0 1 2.4 0v5.2a1.2 1.2 0 0 1-2.4 0zm13.6 0a1.2 1.2 0 0 1 2.4 0v5.2a1.2 1.2 0 0 1-2.4 0zM8 3.2l.6-.4 1.3 1.9A6 6 0 0 1 12 4.3c.7 0 1.4.1 2.1.4l1.3-1.9.6.4-1.2 1.8C16.6 6 17.8 7.4 18 8H6c.2-.6 1.4-2 3.2-3zM9.6 6.3a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2zm4.8 0a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2z"/></svg>Für Android herunterladen</b>
+        <small>Version <span class="v-and">1.7.1</span> · APK, <span class="s-and">36</span> MB</small>
+      </a>
+    </div>
+    <p class="gratis leise">Kostenlos, ohne Käufe mit echtem Geld. Ein Konto reicht für Handy und PC.</p>
+  </div>
+  <div class="schirm"><img src="halle.webp" alt="Die Lagerhalle im Spiel mit Server-Racks, Mitarbeitern und dem Büro oben" width="1600" height="750"></div>
+</div></section>
+
+<style>
+.galerie{position:relative;margin-top:24px}
+.band{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.band::-webkit-scrollbar{display:none}
+.band figure{flex:0 0 min(860px,86%);margin:0;scroll-snap-align:start;min-width:0}
+.band img{display:block;width:100%;height:auto;aspect-ratio:16/8.4;object-fit:cover;border-radius:14px;border:1px solid var(--linie);background:var(--fl)}
+.band figcaption{margin-top:10px;color:#c4d1dc}
+.band figcaption b{font:600 20px "Barlow Condensed",sans-serif;color:#fff;margin-right:8px}
+.pfeile{display:flex;gap:10px;margin-top:16px}
+.pfeile button{width:48px;height:48px;border-radius:50%;border:1px solid #2a3c50;background:var(--fl2);color:#fff;font-size:22px;cursor:pointer}
+.pfeile button:hover{background:#1c2b3d;border-color:var(--blau)}
+</style>
+<section id="bilder" style="padding-bottom:20px"><div class="w">
+  <h2>So sieht es aus</h2>
+  <div class="galerie">
+    <div class="band" id="band" tabindex="0" aria-label="Bilder aus dem Spiel">
+      <figure><img src="werkbank.webp" alt="Ein Server wird an der Werkbank gebaut, daneben liegen Grafikkarten, RAM und Netzteil" loading="lazy"><figcaption><b>Die Werkbank</b>Teile hineinziehen und eigene PCs und Server bauen.</figcaption></figure>
+      <figure><img src="server.webp" alt="Ein Mitarbeiter vor einem Server-Rack, rechts eine Anzeige mit den Werten des Servers" loading="lazy"><figcaption><b>Jeder Server zeigt seine Werte</b>Leistung, Temperatur, Strom und alle Teile auf einen Blick.</figcaption></figure>
+      <figure><img src="buero.webp" alt="Das Büro über der Halle mit Mitarbeitern an ihren Schreibtischen" loading="lazy"><figcaption><b>Dein Team im Büro</b>Forscher, Verkäufer und ein Koch arbeiten für dich.</figcaption></figure>
+      <figure><img src="katze.webp" alt="Zwei Reihen Server-Racks mit orangen Lichtern, davor liegt eine Katze" loading="lazy"><figcaption><b>Server-Racks</b>Und die Katze legt sich gern zu den warmen Servern.</figcaption></figure>
+      <figure><img src="post.webp" alt="Die Post-Matte vor dem Lager mit Paketen, daneben ein Christbaum und der Lieferwagen" loading="lazy"><figcaption><b>Lieferung auf die Matte</b>Zu Weihnachten liegen Geschenke unter dem Baum.</figcaption></figure>
+      <figure><img src="nacht.webp" alt="Das Lager von außen bei Nacht, mit Firmenschild, Schneemann und Eingang" loading="lazy"><figcaption><b>Dein Lager bei Nacht</b>Tag und Nacht wechseln, dein Firmenschild leuchtet.</figcaption></figure>
+    </div>
+    <div class="pfeile"><button type="button" id="zurueck" aria-label="Vorheriges Bild">‹</button><button type="button" id="weiter" aria-label="Nächstes Bild">›</button></div>
+  </div>
+</div></section>
+
+<style>
+.weg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:28px 0 40px;border:1px solid var(--linie);border-radius:18px;overflow:hidden}
+.ort{padding:24px;background:var(--fl)}
+.ort+.ort{border-left:1px solid var(--linie)}
+.ort .nr{font:600 15px "Barlow Condensed",sans-serif;color:var(--blau)}
+.ort h3{margin:6px 0 8px}
+.ort p{color:#c4d1dc;margin:0}
+.ort .zahl{display:block;font:600 30px/1 "Barlow Condensed",sans-serif;margin-top:16px}
+.ort .zahl small{font:500 14px Barlow,sans-serif;color:var(--leise);display:block;margin-top:4px}
+.ort:last-child{background:linear-gradient(160deg,#12263b,#0f1d2c)}
+@media(max-width:760px){.weg{grid-template-columns:1fr}.ort+.ort{border-left:0;border-top:1px solid var(--linie)}}
+.dinge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ding{padding:20px 22px;border-radius:14px;background:var(--fl);border:1px solid var(--linie)}
+.ding h3{font-size:22px;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.ding h3 i{width:10px;height:10px;border-radius:50%;background:var(--blau);box-shadow:0 0 12px var(--blau);flex:none}
+.ding p{margin:0;color:#c4d1dc;font-size:16px}
+@media(max-width:900px){.dinge{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.dinge{grid-template-columns:1fr}}
+</style>
+<section id="spiel"><div class="w">
+  <h2>Vom Holzregal zum Rechenzentrum</h2>
+  <p class="leise" style="max-width:40em">Ein 3D-Spiel aus der Ego-Sicht. Du bestellst Teile, schraubst PCs zusammen und baust Schritt für Schritt deine eigene KI-Firma auf. Firma und KI benennst du selbst.</p>
+  <div class="weg">
+    <div class="ort"><span class="nr">Start</span><h3>Garage</h3><p>Ein leeres Holzregal, eine Werkbank und der erste PC. Danach gründest du die Firma und stellst deine KI online.</p><span class="zahl">700 €<small>Startgeld</small></span></div>
+    <div class="ort"><span class="nr">Danach</span><h3>Lager</h3><p>Eine große Halle mit Server-Racks, Büro, Dach und Mitarbeitern. Unten wartet ein verschlossener Keller.</p><span class="zahl">300.000 €<small>bis zum Umzug</small></span></div>
+    <div class="ort"><span class="nr">Ganz oben</span><h3>Rechenzentrum am Meer</h3><p>Riesige Serverhalle mit Windrädern, Solar, Kraftwerk und Flusswasser-Kühlung. Platz für 100 Racks und 30 Leute.</p><span class="zahl">140 Mrd. €<small>in drei Bauschritten</small></span></div>
+  </div>
+  <div class="dinge">
+    <div class="ding"><h3><i></i>Deine KI trainieren</h3><p>Teil die Rechenleistung auf: trainieren, vermieten oder Nutzer bedienen. Jede Version wird schlauer und witziger, ein Ende gibt es nicht.</p></div>
+    <div class="ding"><h3><i></i>PCs und Server bauen</h3><p>Grafikkarten, Prozessoren, RAM, Kühlung und Netzteile. Achte auf Strom, Hitze und Staub, sonst stürzt etwas ab.</p></div>
+    <div class="ding"><h3><i></i>Ein eigenes Team</h3><p>Lageristen, Techniker, Forscher, Verkäufer, Wachleute, Elektriker, Manager und ein Koch arbeiten für dich.</p></div>
+    <div class="ding"><h3><i></i>Hacker abwehren</h3><p>Löse ein Rätsel in 40 Sekunden, bevor die Hacker mit deinen Einnahmen verschwinden. Eine Firewall hilft.</p></div>
+    <div class="ding"><h3><i></i>Wetter und Feste</h3><p>Gewitter, Hitzewellen, Stürme und Stromausfälle. Zu Weihnachten liegt Schnee, zu Ostern sind Eier versteckt.</p></div>
+    <div class="ding"><h3><i></i>Geheimnisse und Freunde</h3><p>Lüfte das Geheimnis im Keller, besuch deine alte Garage, hilf dort einem Jugendlichen und adoptiere eine Katze.</p></div>
+  </div>
+</div></section>
+
+<style>
+#installieren{background:var(--fl);border-block:1px solid var(--linie)}
+.anl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.anl article{background:var(--bg);border:1px solid var(--linie);border-radius:16px;padding:24px}
+.anl h3{margin-bottom:14px}
+.anl ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.anl li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+.anl li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--fl2);color:var(--blau);font:600 17px "Barlow Condensed",sans-serif;border:1px solid #2a3c50}
+.anl strong{color:#fff}
+.hinweis{margin-top:4px;padding:12px 14px;border-radius:10px;background:rgba(74,163,255,.08);border:1px solid rgba(74,163,255,.25);font-size:15px;color:#c4d1dc}
+@media(max-width:760px){.anl{grid-template-columns:1fr}}
+</style>
+<section id="installieren"><div class="w">
+  <h2>So installierst du es</h2>
+  <div class="anl">
+    <article>
+      <h3>Windows</h3>
+      <ol>
+        <li>Auf <strong>„Für Windows herunterladen“</strong> drücken. Fragt der Browser, ob du die Datei behalten willst, auf <strong>„Behalten“</strong> oder <strong>„Beibehalten“</strong> klicken.</li>
+        <li>Die Datei <strong>Meine-KI-Installer.exe</strong> öffnen.</li>
+        <li>Zeigt Windows eine blaue Warnung, auf <strong>„Weitere Informationen“</strong> und dann auf <strong>„Trotzdem ausführen“</strong> klicken.</li>
+        <li>Fertig installieren und spielen.</li>
+      </ol>
+      <p class="hinweis">Die Warnung kommt, weil das Spiel nicht aus einem Store stammt. Ein Update installierst du einfach über die alte Version drüber.</p>
+    </article>
+    <article>
+      <h3>Android</h3>
+      <ol>
+        <li>Auf <strong>„Für Android herunterladen“</strong> drücken.</li>
+        <li>Die Datei <strong>Meine-KI.apk</strong> öffnen, zum Beispiel aus den Downloads.</li>
+        <li>Fragt das Handy nach, <strong>Installieren aus unbekannten Quellen erlauben</strong>. Das geht für den Browser oder die Datei-App, mit der du die APK öffnest.</li>
+        <li>Auf <strong>„Installieren“</strong> drücken. Warnt Google Play Protect, die Installation trotzdem erlauben.</li>
+      </ol>
+      <p class="hinweis">Braucht Android 7.0 oder neuer. Ein Update installierst du einfach über die alte Version drüber.</p>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.vers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.2fr);gap:16px;margin-top:24px}
+.ver{padding:24px;border-radius:16px;background:var(--fl);border:1px solid var(--linie)}
+.ver .gross{font:600 clamp(44px,6vw,60px)/1 "Barlow Condensed",sans-serif;color:#fff;display:block;margin:8px 0 14px}
+.ver dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}
+.ver dt{color:var(--leise)}.ver dd{margin:0}
+.neu{padding:24px;border-radius:16px;background:linear-gradient(160deg,#12263b,#0f1d2c);border:1px solid #24415f}
+.neu ul{margin:8px 0 0;padding-left:20px}.neu li{margin-bottom:6px}
+.stand{font-size:14px;margin-top:14px}
+@media(max-width:900px){.vers{grid-template-columns:repeat(2,minmax(0,1fr))}.neu{grid-column:1/-1}}
+@media(max-width:520px){.vers{grid-template-columns:1fr}}
+</style>
+<section id="versionen"><div class="w">
+  <h2>Aktuelle Versionen</h2>
+  <p class="leise">Die Knöpfe holen immer die neueste Version. Handy und PC teilen sich mit demselben Konto den Spielstand.</p>
+  <div class="vers">
+    <div class="ver"><span class="leise">Windows</span><span class="gross v-win">1.3.1</span>
+      <dl><dt>Datei</dt><dd>Meine-KI-Installer.exe</dd><dt>Größe</dt><dd><span class="s-win">69</span> MB</dd><dt>Downloads</dt><dd class="z-win">0</dd></dl></div>
+    <div class="ver"><span class="leise">Android</span><span class="gross v-and">1.7.1</span>
+      <dl><dt>Datei</dt><dd>Meine-KI.apk</dd><dt>Größe</dt><dd><span class="s-and">36</span> MB</dd><dt>Downloads</dt><dd class="z-and">0</dd></dl></div>
+    <div class="neu"><h3>Was ist neu</h3>
+      <ul id="neu-liste">
+        <li>Im Lager arbeiten jetzt bis zu 3 Lageristen statt 1.</li>
+        <li>Lageristen tragen doppelt so schnell: etwa 13 statt 26 Sekunden pro Paket.</li>
+        <li>Paketflächen ohne Limit: Ist eine voll, kommt daneben eine neue dazu.</li>
+        <li>In der alten Garage gibt es im Tablet unter Team den Knopf „Zurückfahren“.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="stand leise" id="stand">Stand der Download-Zahlen: 21.12.2026</p>
+</div></section>
+
+<style>
+#fragen{background:var(--fl);border-block:1px solid var(--linie)}
+.faq{max-width:860px;margin-top:20px}
+.faq details{border-bottom:1px solid var(--linie)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;position:relative;font:600 21px/1.25 "Barlow Condensed",sans-serif;color:#fff;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:14px;font:600 28px/1 Barlow,sans-serif;color:var(--blau)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:#c4d1dc;padding-right:20px}
+</style>
+<section id="fragen"><div class="w">
+  <h2>Häufige Fragen</h2>
+  <div class="faq">
+    <details><summary>Kostet das Spiel etwas?</summary><p>Nein. Meine KI ist gratis, und im Spiel gibt es keine Käufe mit echtem Geld.</p></details>
+    <details><summary>Brauche ich ein Konto?</summary><p>Ja. Du meldest dich mit Benutzername, E-Mail und Passwort an. Danach kannst du auch ohne Internet weiterspielen. Gespeichert wird am Gerät und online. Was mit deinen Daten passiert, steht unten beim <a href="#datenschutz">Datenschutz</a>.</p></details>
+    <details><summary>Kann ich am Handy und am PC mit demselben Spielstand spielen?</summary><p>Ja, mit demselben Konto. Wichtig: Aktualisiere Handy und PC immer gemeinsam. Eine alte Version kennt neue Teile nicht und kann sie sonst aus dem Spielstand löschen.</p></details>
+    <details><summary>Was braucht mein Gerät?</summary><p>Am Handy Android 7.0 oder neuer. Am PC einen Windows-Computer. Wie groß die Dateien gerade sind, steht oben bei den Versionen.</p></details>
+    <details><summary>Wie bekomme ich ein Update?</summary><p>Lade auf dieser Seite die neue Version herunter und installiere sie über die alte drüber. Dein Spielstand bleibt erhalten.</p></details>
+    <details><summary>Kann ich mit Freunden zusammen spielen?</summary><p>Noch nicht. Meine KI ist ein Einzelspieler-Spiel.</p></details>
+    <details><summary>Warum warnen Windows und Android beim Installieren?</summary><p>Weil das Spiel nicht aus dem Microsoft Store oder Google Play kommt. Wie du die Warnung wegbekommst, steht oben in der Anleitung.</p></details>
+  </div>
+</div></section>
+
+<style>
+.code{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px;max-width:860px}
+.code a{display:flex;flex-direction:column;gap:2px;padding:18px 20px;border-radius:14px;border:1px solid var(--linie);background:var(--fl);text-decoration:none;color:var(--ink)}
+.code a b{font:600 21px "Barlow Condensed",sans-serif}
+.code a span{color:var(--blau);font-size:15px;overflow-wrap:anywhere}
+.code a:hover{border-color:var(--blau)}
+@media(max-width:560px){.code{grid-template-columns:1fr}}
+</style>
+<section id="quellcode"><div class="w">
+  <h2>Quellcode</h2>
+  <p class="leise">Der Code liegt offen auf GitHub. Dort findest du auch alle Versionen.</p>
+  <div class="code">
+    <a href="https://github.com/Gamerpaul26/meine-ki"><b>Handy-Version</b><span>github.com/Gamerpaul26/meine-ki</span></a>
+    <a href="https://github.com/Gamerpaul26/meine-ki-pc"><b>PC-Version</b><span>github.com/Gamerpaul26/meine-ki-pc</span></a>
+  </div>
+</div></section>
+
+<style>
+.recht{background:#080c11;border-top:1px solid var(--linie);padding:clamp(40px,6vw,64px) 0;font-size:15.5px;color:#c4d1dc}
+.recht .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,64px)}
+.recht h2{font-size:30px;color:#fff}
+.recht h3{font-size:20px;color:#fff;margin:20px 0 6px}
+.recht ul{margin:0 0 10px;padding-left:20px}.recht li{margin-bottom:6px}
+.recht dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.recht dt{color:var(--leise)}.recht dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:820px){.recht .w{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--linie);padding:24px 0 36px;font-size:15px;background:#080c11}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+footer .w span{margin-right:auto}
+</style>
+<div class="recht"><div class="w">
+  <div id="impressum">
+    <h2>Impressum</h2>
+    <p class="leise">Offenlegung nach § 25 Mediengesetz</p>
+    <dl>
+      <dt>Medieninhaber</dt><dd>Felix Pühringer</dd>
+      <dt>Wohnort</dt><dd>4400 Steyr, Österreich</dd>
+      <dt>E-Mail</dt><dd>EMAIL-HIER-EINTRAGEN</dd>
+    </dl>
+    <p style="margin-top:12px">Inhalt der Seite: Informationen zum Spiel „Meine KI“ und die Downloads dafür. Meine KI ist ein privates, kostenloses Hobbyprojekt.</p>
+  </div>
+  <div id="datenschutz">
+    <h2>Datenschutz</h2>
+    <p>Kurz gesagt: Diese Seite setzt keine Cookies, zeigt keine Werbung und zählt keine Besucher. Für das Spiel brauchst du ein Konto, dafür werden ein paar Daten gespeichert.</p>
+    <p><b>Verantwortlich:</b> Felix Pühringer, 4400 Steyr, Österreich. Die E-Mail-Adresse steht im <a href="#impressum">Impressum</a>.</p>
+    <h3>Diese Webseite</h3>
+    <ul>
+      <li>Die Seite liegt bei GitHub Pages, einem Dienst von GitHub, Inc. (USA). Wenn du sie öffnest, verarbeitet GitHub technisch nötige Daten wie deine IP-Adresse, damit die Seite bei dir ankommt. Mehr dazu in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</li>
+      <li>Damit Versionsnummern und Download-Zahlen immer stimmen, fragt dein Browser diese Werte direkt bei GitHub ab. Auch die Downloads selbst kommen von GitHub.</li>
+      <li>Die Schrift liegt direkt auf dieser Seite, es wird nichts von Google geladen.</li>
+      <li>Grundlage ist mein berechtigtes Interesse, die Seite sicher und funktionierend anzubieten (Art. 6 Abs. 1 lit. f DSGVO).</li>
+    </ul>
+    <h3>Das Spiel</h3>
+    <ul>
+      <li>Im Spiel legst du ein Konto an: Benutzername, E-Mail-Adresse und Passwort. Dazu wird dein Spielstand online gespeichert, damit du am Handy und am PC weiterspielen kannst.</li>
+      <li>Dafür nutzt das Spiel Google Firebase, einen Dienst von Google. Google kann die Daten dabei auch außerhalb der EU verarbeiten, zum Beispiel in den USA. Dein Passwort speichert Firebase nur verschlüsselt, ich selbst kann es nicht sehen.</li>
+      <li>Die Daten werden nur für die Anmeldung und deinen Spielstand verwendet, nicht verkauft und nicht für Werbung genutzt. Grundlage ist, dass du das Spiel mit Konto nutzen willst (Art. 6 Abs. 1 lit. b DSGVO).</li>
+      <li>Die Daten bleiben gespeichert, solange dein Konto besteht. Willst du dein Konto und deinen Spielstand löschen lassen, schreib mir eine E-Mail.</li>
+    </ul>
+    <h3>Deine Rechte</h3>
+    <p>Du kannst Auskunft über deine Daten verlangen, sie berichtigen, löschen oder einschränken lassen, sie mitnehmen und der Verarbeitung widersprechen. Schreib dafür einfach eine E-Mail. Du kannst dich auch bei der österreichischen Datenschutzbehörde beschweren: <a href="https://www.dsb.gv.at">dsb.gv.at</a>.</p>
+    <p class="leise">Stand: 21.12.2026</p>
+  </div>
+</div></div>
+
+<footer><div class="w">
+  <span>Meine KI · ein Spiel von Gamerpaul26</span>
+  <a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#top">Nach oben</a>
+</div></footer>
+
+<script>
+{
+  const $ = s => document.querySelectorAll(s);
+  const setze = (s, t) => $(s).forEach(e => { e.textContent = t; });
+
+  if (/Android/i.test(navigator.userAgent || '')) {
+    const w = document.getElementById('k-win'), a = document.getElementById('k-android');
+    w.classList.remove('haupt'); a.classList.add('haupt');
+    a.parentNode.insertBefore(a, w);
+  }
+
+  const band = document.getElementById('band');
+  const schritt = r => { const f = band.querySelector('figure'); band.scrollBy({left: r * (f ? f.offsetWidth + 16 : 400), behavior: 'smooth'}); };
+  document.getElementById('zurueck').addEventListener('click', () => schritt(-1));
+  document.getElementById('weiter').addEventListener('click', () => schritt(1));
+  band.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); schritt(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); schritt(-1); } });
+
+  const holen = async (repo, datei, k) => {
+    const r = await fetch('https://api.github.com/repos/Gamerpaul26/' + repo + '/releases?per_page=100');
+    if (!r.ok) throw new Error(r.status);
+    const liste = (await r.json()).filter(x => !x.draft && !x.prerelease);
+    if (!liste.length) throw new Error('leer');
+    const neu = liste[0];
+    const asset = (neu.assets || []).find(a => a.name === datei);
+    let summe = 0;
+    liste.forEach(x => (x.assets || []).forEach(a => { if (a.name === datei) summe += a.download_count; }));
+    setze('.v-' + k, String(neu.tag_name || '').replace(/^v/, ''));
+    if (asset) setze('.s-' + k, String(Math.round(asset.size / 1048576)));
+    setze('.z-' + k, summe.toLocaleString('de-AT'));
+    return neu;
+  };
+
+  Promise.all([
+    holen('meine-ki-pc', 'Meine-KI-Installer.exe', 'win'),
+    holen('meine-ki', 'Meine-KI.apk', 'and')
+  ]).then(([pc]) => {
+    document.getElementById('stand').textContent = 'Versionen und Download-Zahlen kommen direkt von GitHub.';
+    const punkte = String(pc.body || '').split(/\r?\n/).map(z => z.trim()).filter(z => /^[-*] /.test(z)).map(z => z.slice(2).trim()).filter(Boolean);
+    if (punkte.length) {
+      const ul = document.getElementById('neu-liste');
+      ul.textContent = '';
+      punkte.forEach(p => { const li = document.createElement('li'); li.textContent = p; ul.appendChild(li); });
+    }
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>
