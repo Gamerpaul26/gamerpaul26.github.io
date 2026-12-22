@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meine KI herunterladen</title>
-<meta name="claude:search" content="Download-Seite für das Spiel Meine KI, ein 3D-Aufbauspiel, in dem man PCs baut und eine eigene KI groß macht. Zwei große Knöpfe laden den Windows-Installer und die Android-APK, dazu gibt es Bilder aus dem Spiel, eine Installationsanleitung, Versionen, häufige Fragen, Impressum und Datenschutz. Dunkles Design mit blauem Licht, ähnlich einer Spiele-Landingpage.">
+<meta name="claude:search" content="Download-Seite für das Spiel Meine KI, ein 3D-Aufbauspiel, in dem man PCs baut und eine eigene KI groß macht. Zwei große Knöpfe laden den Windows-Installer und die Android-APK, dazu gibt es Bilder aus dem Spiel, eine Installationsanleitung, Versionen, häufige Fragen, eine Anmeldung mit dem Spielkonto, Impressum und Datenschutz. Dunkles Design mit blauem Licht, ähnlich einer Spiele-Landingpage.">
 <meta name="description" content="Meine KI: Bau PCs in deiner Garage, stell deine eigene KI online und mach daraus eine Firma. Kostenlos für Windows und Android.">
 <meta property="og:title" content="Meine KI">
 <meta property="og:description" content="Bau PCs, trainier deine eigene KI und bau dein Imperium auf. Kostenlos für Windows und Android.">
 <meta property="og:image" content="https://gamerpaul26.github.io/halle.webp">
 <link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="konto.css">
 <style>
 @font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(barlow-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(barlow-latin-600-normal.woff2) format("woff2")}
@@ -43,7 +44,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 </style>
 <header class="kopf"><div class="w">
   <a class="marke" href="#top"><img src="icon.png" alt="">Meine KI</a>
-  <nav><a href="#bilder">Bilder</a><a href="#spiel">Das Spiel</a><a href="#installieren">Installieren</a><a href="#fragen">Fragen</a><a class="dl" href="#top">Download</a></nav>
+  <nav><a href="#bilder">Bilder</a><a href="#spiel">Das Spiel</a><a href="#installieren">Installieren</a><a href="#fragen">Fragen</a><a class="dl" href="#top">Download</a><button type="button" id="konto-knopf" class="konto-knopf">Anmelden</button></nav>
 </div></header>
 
 <style>
@@ -233,7 +234,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
   <h2>Häufige Fragen</h2>
   <div class="faq">
     <details><summary>Kostet das Spiel etwas?</summary><p>Nein. Meine KI ist gratis, und im Spiel gibt es keine Käufe mit echtem Geld.</p></details>
-    <details><summary>Brauche ich ein Konto?</summary><p>Ja. Du meldest dich mit Benutzername, E-Mail und Passwort an. Danach kannst du auch ohne Internet weiterspielen. Gespeichert wird am Gerät und online. Was mit deinen Daten passiert, steht unten beim <a href="#datenschutz">Datenschutz</a>.</p></details>
+    <details><summary>Brauche ich ein Konto?</summary><p>Ja. Du meldest dich mit Benutzername, E-Mail und Passwort an. Danach kannst du auch ohne Internet weiterspielen. Gespeichert wird am Gerät und online. Mit demselben Konto kannst du dich auch hier oben rechts anmelden und deinen Spielstand ansehen. Was mit deinen Daten passiert, steht unten beim <a href="#datenschutz">Datenschutz</a>.</p></details>
     <details><summary>Kann ich am Handy und am PC mit demselben Spielstand spielen?</summary><p>Ja, mit demselben Konto. Wichtig: Aktualisiere Handy und PC immer gemeinsam. Eine alte Version kennt neue Teile nicht und kann sie sonst aus dem Spielstand löschen.</p></details>
     <details><summary>Was braucht mein Gerät?</summary><p>Am Handy Android 7.0 oder neuer. Am PC einen Windows-Computer. Wie groß die Dateien gerade sind, steht oben bei den Versionen.</p></details>
     <details><summary>Wie bekomme ich ein Update?</summary><p>Lade auf dieser Seite die neue Version herunter und installiere sie über die alte drüber. Dein Spielstand bleibt erhalten.</p></details>
@@ -285,7 +286,7 @@ footer .w span{margin-right:auto}
   </div>
   <div id="datenschutz">
     <h2>Datenschutz</h2>
-    <p>Kurz gesagt: Diese Seite setzt keine Cookies, zeigt keine Werbung und zählt keine Besucher. Für das Spiel brauchst du ein Konto, dafür werden ein paar Daten gespeichert.</p>
+    <p>Kurz gesagt: Diese Seite setzt keine Cookies, zeigt keine Werbung und zählt keine Besucher. Für das Spiel brauchst du ein Konto, dafür werden ein paar Daten gespeichert. Nur wenn du dich hier anmeldest, speichert dein Browser einen Anmelde-Schlüssel, mehr dazu unten.</p>
     <p><b>Verantwortlich:</b> Felix Pühringer, 4400 Steyr, Österreich. Die E-Mail-Adresse steht im <a href="#impressum">Impressum</a>.</p>
     <h3>Diese Webseite</h3>
     <ul>
@@ -294,16 +295,23 @@ footer .w span{margin-right:auto}
       <li>Die Schrift liegt direkt auf dieser Seite, es wird nichts von Google geladen.</li>
       <li>Grundlage ist mein berechtigtes Interesse, die Seite sicher und funktionierend anzubieten (Art. 6 Abs. 1 lit. f DSGVO).</li>
     </ul>
+    <h3>Anmelden auf dieser Seite</h3>
+    <ul>
+      <li>Meldest du dich hier an oder erstellst ein Konto, schickt dein Browser E-Mail-Adresse, Passwort und Benutzernamen direkt an Google Firebase, genau wie das Spiel. Danach liest die Seite deinen Benutzernamen und deinen Spielstand und zeigt sie nur dir an.</li>
+      <li>Dein Passwort speichert diese Seite nicht. Hakst du „Angemeldet bleiben“ an, speichert dein Browser einen Anmelde-Schlüssel im lokalen Speicher (localStorage), bis du dich abmeldest. Ohne Haken bleibt er nur, bis du den Browser schließt (sessionStorage). Das ist nötig, damit die Anmeldung funktioniert.</li>
+      <li>Unter „Mein Konto“ kannst du dein Passwort ändern und dein Konto samt Spielstand selbst löschen.</li>
+      <li>Grundlage ist, dass du dein Konto hier nutzen willst (Art. 6 Abs. 1 lit. b DSGVO).</li>
+    </ul>
     <h3>Das Spiel</h3>
     <ul>
-      <li>Im Spiel legst du ein Konto an: Benutzername, E-Mail-Adresse und Passwort. Dazu wird dein Spielstand online gespeichert, damit du am Handy und am PC weiterspielen kannst.</li>
+      <li>Im Spiel legst du ein Konto an: Benutzername, E-Mail-Adresse und Passwort. Dazu wird dein Spielstand online gespeichert, damit du am Handy und am PC weiterspielen kannst, und mit welcher Version zuletzt am Handy und am PC gespielt wurde.</li>
       <li>Dafür nutzt das Spiel Google Firebase, einen Dienst von Google. Google kann die Daten dabei auch außerhalb der EU verarbeiten, zum Beispiel in den USA. Dein Passwort speichert Firebase nur verschlüsselt, ich selbst kann es nicht sehen.</li>
       <li>Die Daten werden nur für die Anmeldung und deinen Spielstand verwendet, nicht verkauft und nicht für Werbung genutzt. Grundlage ist, dass du das Spiel mit Konto nutzen willst (Art. 6 Abs. 1 lit. b DSGVO).</li>
-      <li>Die Daten bleiben gespeichert, solange dein Konto besteht. Willst du dein Konto und deinen Spielstand löschen lassen, schreib mir eine E-Mail.</li>
+      <li>Die Daten bleiben gespeichert, solange dein Konto besteht. Dein Konto und deinen Spielstand kannst du oben unter „Mein Konto“ selbst löschen oder mir dafür eine E-Mail schreiben.</li>
     </ul>
     <h3>Deine Rechte</h3>
     <p>Du kannst Auskunft über deine Daten verlangen, sie berichtigen, löschen oder einschränken lassen, sie mitnehmen und der Verarbeitung widersprechen. Schreib dafür einfach eine E-Mail. Du kannst dich auch bei der österreichischen Datenschutzbehörde beschweren: <a href="https://www.dsb.gv.at">dsb.gv.at</a>.</p>
-    <p class="leise">Stand: 21.12.2026</p>
+    <p class="leise">Stand: 22.12.2026</p>
   </div>
 </div></div>
 
@@ -358,5 +366,6 @@ footer .w span{margin-right:auto}
   }).catch(() => {});
 }
 </script>
+<script src="konto.js" defer></script>
 </body>
 </html>
