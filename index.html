@@ -147,6 +147,9 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
     <div class="ding"><h3><i></i>Hacker abwehren</h3><p>Löse ein Rätsel in 40 Sekunden, bevor die Hacker mit deinen Einnahmen verschwinden. Eine Firewall hilft.</p></div>
     <div class="ding"><h3><i></i>Wetter und Feste</h3><p>Gewitter, Hitzewellen, Stürme und Stromausfälle. Zu Weihnachten liegt Schnee, zu Ostern sind Eier versteckt.</p></div>
     <div class="ding"><h3><i></i>Geheimnisse und Freunde</h3><p>Lüfte das Geheimnis im Keller, besuch deine alte Garage, hilf dort einem Jugendlichen und adoptiere eine Katze.</p></div>
+    <div class="ding"><h3><i></i>Zusammen spielen</h3><p>Gründe mit bis zu drei Freunden eine Party und baut gemeinsam eure Firma auf, gleichzeitig am Handy und am PC.</p></div>
+    <div class="ding"><h3><i></i>Freunde und Kurznachrichten</h3><p>Lade Freunde mit ihrem Benutzernamen ein, sieh, wer online ist, und sag ihnen mit einem Fingertipp, was los ist.</p></div>
+    <div class="ding"><h3><i></i>Auch auf der Webseite</h3><p>Melde dich hier an, sieh deinen Spielstand und deine Partys und nimm Einladungen an.</p></div>
   </div>
 </div></section>
 
@@ -238,7 +241,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
     <details><summary>Kann ich am Handy und am PC mit demselben Spielstand spielen?</summary><p>Ja, mit demselben Konto. Wichtig: Aktualisiere Handy und PC immer gemeinsam. Eine alte Version kennt neue Teile nicht und kann sie sonst aus dem Spielstand löschen.</p></details>
     <details><summary>Was braucht mein Gerät?</summary><p>Am Handy Android 7.0 oder neuer. Am PC einen Windows-Computer. Wie groß die Dateien gerade sind, steht oben bei den Versionen.</p></details>
     <details><summary>Wie bekomme ich ein Update?</summary><p>Lade auf dieser Seite die neue Version herunter und installiere sie über die alte drüber. Dein Spielstand bleibt erhalten.</p></details>
-    <details><summary>Kann ich mit Freunden zusammen spielen?</summary><p>Noch nicht. Meine KI ist ein Einzelspieler-Spiel.</p></details>
+    <details><summary>Kann ich mit Freunden zusammen spielen?</summary><p>Ja. Lade Freunde im Tablet unter „Freunde“ mit ihrem Benutzernamen ein und gründe eine Party. Bis zu vier spielen gleichzeitig im selben Spiel, Handy und PC gemischt. Die Party hat ihren eigenen Spielstand und fängt in der Garage an, dein eigenes Spiel bleibt, wie es ist. Alle brauchen dieselbe Version.</p></details>
     <details><summary>Warum warnen Windows und Android beim Installieren?</summary><p>Weil das Spiel nicht aus dem Microsoft Store oder Google Play kommt. Wie du die Warnung wegbekommst, steht oben in der Anleitung.</p></details>
   </div>
 </div></section>
@@ -299,7 +302,7 @@ footer .w span{margin-right:auto}
     <ul>
       <li>Meldest du dich hier an oder erstellst ein Konto, schickt dein Browser E-Mail-Adresse, Passwort und Benutzernamen direkt an Google Firebase, genau wie das Spiel. Danach liest die Seite deinen Benutzernamen und deinen Spielstand und zeigt sie nur dir an.</li>
       <li>Dein Passwort speichert diese Seite nicht. Hakst du „Angemeldet bleiben“ an, speichert dein Browser einen Anmelde-Schlüssel im lokalen Speicher (localStorage), bis du dich abmeldest. Ohne Haken bleibt er nur, bis du den Browser schließt (sessionStorage). Das ist nötig, damit die Anmeldung funktioniert.</li>
-      <li>Unter „Mein Konto“ kannst du dein Passwort ändern und dein Konto samt Spielstand selbst löschen.</li>
+      <li>Unter „Mein Konto“ kannst du dein Passwort ändern, Einladungen annehmen oder ablehnen, deine Partys sehen und dein Konto samt Spielstand selbst löschen.</li>
       <li>Grundlage ist, dass du dein Konto hier nutzen willst (Art. 6 Abs. 1 lit. b DSGVO).</li>
     </ul>
     <h3>Das Spiel</h3>
@@ -308,6 +311,14 @@ footer .w span{margin-right:auto}
       <li>Dafür nutzt das Spiel Google Firebase, einen Dienst von Google. Google kann die Daten dabei auch außerhalb der EU verarbeiten, zum Beispiel in den USA. Dein Passwort speichert Firebase nur verschlüsselt, ich selbst kann es nicht sehen.</li>
       <li>Die Daten werden nur für die Anmeldung und deinen Spielstand verwendet, nicht verkauft und nicht für Werbung genutzt. Grundlage ist, dass du das Spiel mit Konto nutzen willst (Art. 6 Abs. 1 lit. b DSGVO).</li>
       <li>Die Daten bleiben gespeichert, solange dein Konto besteht. Dein Konto und deinen Spielstand kannst du oben unter „Mein Konto“ selbst löschen oder mir dafür eine E-Mail schreiben.</li>
+    </ul>
+    <h3>Freunde und Partys</h3>
+    <ul>
+      <li>Lädst du jemanden ein, werden Benutzername, Empfänger und Uhrzeit gespeichert. Nicht angenommene Einladungen verfallen nach 7 Tagen und werden dann gelöscht. Pro Tag gehen höchstens 10 Einladungen.</li>
+      <li>Nimmt jemand an, steht ihr beide in der Freundesliste des anderen, mit Benutzername und seit wann. Freunde sehen, ob du gerade online bist und in welcher Party. Das kannst du im Tablet unter „Freunde“ verstecken. Dort kannst du auch Einladungen ganz ausschalten, Leute blockieren und deine Farbe wählen. Diese Einstellungen werden bei deinem Konto gespeichert.</li>
+      <li>Zu einer Party werden Name, Mitglieder, Anführer, wann zuletzt gespielt wurde und der Spielstand der Party gespeichert. Alle Mitglieder sehen das. Spielt 90 Tage lang keiner, wird die Party gelöscht.</li>
+      <li>Beim gemeinsamen Spielen gehen über die Firebase Realtime Database (Standort Belgien) laufend dein Benutzername, deine Farbe, wo deine Spielfigur steht, deine Kurznachrichten und was du im Spiel machst an die anderen in der Party. Das wird nur für das gemeinsame Spielen gebraucht und laufend überschrieben. Wenn du gehst, wird dein Eintrag gelöscht.</li>
+      <li>Grundlage ist, dass du mit anderen spielen willst (Art. 6 Abs. 1 lit. b DSGVO). Löschst du dein Konto, trittst du aus allen Partys aus und deine Freundschaften, Einladungen und Einstellungen werden mitgelöscht.</li>
     </ul>
     <h3>Deine Rechte</h3>
     <p>Du kannst Auskunft über deine Daten verlangen, sie berichtigen, löschen oder einschränken lassen, sie mitnehmen und der Verarbeitung widersprechen. Schreib dafür einfach eine E-Mail. Du kannst dich auch bei der österreichischen Datenschutzbehörde beschweren: <a href="https://www.dsb.gv.at">dsb.gv.at</a>.</p>

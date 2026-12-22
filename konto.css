@@ -38,3 +38,9 @@
 .kd-knoepfe button{min-height:44px;padding:0 16px;border:1px solid #2a3c50;border-radius:10px;background:#162231;color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
 .kd-knoepfe button:hover{border-color:var(--blau)}
 @media(max-width:600px){.kopf nav .konto-knopf{max-width:130px;padding:9px 12px}}
+
+#konto-dialog h3{margin:20px 0 8px;font:600 19px "Barlow Condensed",Barlow,sans-serif;color:#fff}
+.kd-zeile{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #1e2d3d}
+.kd-zeile .kd-knoepfe{margin-top:0}
+.kd-party{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid #1e2d3d}
+.kd-party .kd-klein{margin:0}

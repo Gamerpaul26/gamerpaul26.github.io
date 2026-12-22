@@ -10,6 +10,7 @@
   const NAME_MUSTER = /^[A-Za-z0-9][A-Za-z0-9_.-]{2,15}$/;
   const REPO = {handy: 'Gamerpaul26/meine-ki', pc: 'Gamerpaul26/meine-ki-pc'};
   const ORT = {garage: 'Garage', lager: 'Lager', rz: 'Rechenzentrum am Meer'};
+  const RTDB = 'https://meinekigame-default-rtdb.europe-west1.firebasedatabase.app';
 
   let sitzung = null;      // {uid, email, refresh, token, bis, merken, name}
   let neueste = null;      // {handy, pc}
@@ -92,6 +93,85 @@
     if (f.integerValue !== undefined) return Number(f.integerValue);
     return undefined;
   };
+
+  // ---------------------------------------------------------------- Mehrspieler
+  const wert = v => {
+    if (typeof v === 'string') return {stringValue: v};
+    if (typeof v === 'number') return {integerValue: String(Math.trunc(v))};
+    if (typeof v === 'boolean') return {booleanValue: v};
+    if (Array.isArray(v)) return {arrayValue: {values: v.map(wert)}};
+    if (v && typeof v === 'object') return {mapValue: {fields: Object.fromEntries(Object.entries(v).map(([k, x]) => [k, wert(x)]))}};
+    return {nullValue: null};
+  };
+  const lesen_wert = f => {
+    if (!f) return undefined;
+    if ('stringValue' in f) return f.stringValue;
+    if ('integerValue' in f) return Number(f.integerValue);
+    if ('booleanValue' in f) return f.booleanValue;
+    if ('arrayValue' in f) return (f.arrayValue.values || []).map(lesen_wert);
+    if ('mapValue' in f) return Object.fromEntries(Object.entries(f.mapValue.fields || {}).map(([k, x]) => [k, lesen_wert(x)]));
+    return null;
+  };
+  const dok = d => {
+    const o = Object.fromEntries(Object.entries(d.fields || {}).map(([k, x]) => [k, lesen_wert(x)]));
+    o._id = String(d.name || '').split('/').pop();
+    o._zeit = d.updateTime || '';
+    return o;
+  };
+
+  async function abfrage(sammlung, f, op, w) {
+    const a = await db(':runQuery', 'POST', {structuredQuery: {from: [{collectionId: sammlung}],
+      where: {fieldFilter: {field: {fieldPath: f}, op, value: wert(w)}}}});
+    if (a.status !== 200 || !Array.isArray(a.json)) throw new Error('FEHLER');
+    return a.json.filter(z => z.document).map(z => dok(z.document));
+  }
+
+  function neu(pfad, daten, maske) {
+    const w = {update: {name: WURZEL + pfad, fields: Object.fromEntries(Object.entries(daten).map(([k, v]) => [k, wert(v)]))}};
+    if (maske) w.updateMask = {fieldPaths: maske};
+    return w;
+  }
+
+  async function schreiben(writes) {
+    const a = await db(':commit', 'POST', {writes});
+    if (a.status !== 200) throw new Error((a.json.error && a.json.error.message) || 'FEHLER');
+  }
+
+  async function rtdb(weg, art, wert_) {
+    try {
+      await fetch(RTDB + weg + '.json?auth=' + encodeURIComponent(await token()) + '&print=silent',
+        {method: art, body: wert_ === undefined ? undefined : JSON.stringify(wert_)});
+    } catch (e) {}
+  }
+
+  async function annehmen(e) {
+    const jetzt = Date.now();
+    await schreiben([
+      neu('freunde/' + sitzung.uid + '/liste/' + e.von, {name: e.von_name, seit: jetzt}),
+      neu('freunde/' + e.von + '/liste/' + sitzung.uid, {name: sitzung.name, seit: jetzt}),
+      {delete: WURZEL + 'einladungen/' + e._id}]);
+  }
+
+  async function party_austreten(p) {
+    // Wie im Spiel: der Letzte löscht, als Anführer übernimmt, wer am längsten dabei ist
+    const ich = sitzung.uid;
+    const liste = (p.liste || []).filter(u => u !== ich);
+    if (!liste.length) {
+      await schreiben([{delete: WURZEL + 'partys/' + p._id}, {delete: WURZEL + 'partynamen/' + String(p.name).toLowerCase()},
+        {delete: WURZEL + 'partystaende/' + p._id}]);
+      if (p.anfuehrer === ich) await rtdb('/live/' + p.schluessel, 'DELETE');
+      return;
+    }
+    const namen = Object.assign({}, p.namen); delete namen[ich];
+    const seit = Object.assign({}, p.seit); delete seit[ich];
+    const d = {liste, namen, seit};
+    if (p.anfuehrer === ich) {
+      d.anfuehrer = liste.reduce((a, b) => (Number(seit[b] || 0) < Number(seit[a] || 0) ? b : a), liste[0]);
+      await rtdb('/live/' + p.schluessel + '/l', 'PUT', d.anfuehrer);
+    }
+    await schreiben([neu('partys/' + p._id, d, Object.keys(d))]);
+    await rtdb('/live/' + p.schluessel + '/m/' + ich, 'DELETE');
+  }
 
   async function neueste_holen() {
     if (neueste) return neueste;
@@ -213,6 +293,19 @@
   }
 
   async function konto_loeschen() {
+    // Zuerst aus allen Partys austreten und Freundschaften beenden
+    const ich = sitzung.uid;
+    for (const p of await abfrage('partys', 'liste', 'ARRAY_CONTAINS', ich)) await party_austreten(p);
+    const fl = await db('/freunde/' + ich + '/liste?pageSize=300');
+    const weg = [];
+    for (const d of (fl.json.documents || [])) {
+      const u = String(d.name).split('/').pop();
+      weg.push({delete: WURZEL + 'freunde/' + ich + '/liste/' + u}, {delete: WURZEL + 'freunde/' + u + '/liste/' + ich});
+    }
+    for (const e of await abfrage('einladungen', 'an', 'EQUAL', ich)) weg.push({delete: WURZEL + 'einladungen/' + e._id});
+    for (const e of await abfrage('einladungen', 'von', 'EQUAL', ich)) weg.push({delete: WURZEL + 'einladungen/' + e._id});
+    for (const n of ['privat', 'profil', 'online', 'limits']) weg.push({delete: WURZEL + n + '/' + ich});
+    for (let i = 0; i < weg.length; i += 400) await schreiben(weg.slice(i, i + 400));
     const p = await db('/spieler/' + sitzung.uid);
     const name = p.status === 200 ? (feld(p.json, 'name') || '') : '';
     const writes = [{delete: WURZEL + 'spielstaende/' + sitzung.uid}];
@@ -400,19 +493,61 @@
           return '<li><b>' + wo + ':</b> ' + esc(hat) + (alt ? ' <span class="kd-alt">Version ' + esc(neu) + ' ist da, bitte aktualisieren</span>' : ' <span class="kd-ok">aktuell</span>') + '</li>';
         }).join('');
         stand = '<h3>Deine Versionen</h3><ul class="kd-versionen">' + versionen + '</ul>' +
-          '<p class="kd-klein">Die Versionen erscheinen hier, sobald du am Gerät mit Handy 1.7.2 oder PC 1.3.2 oder neuer gespielt hast.</p>';
+          '<p class="kd-klein">Die Versionen erscheinen hier, sobald du am Gerät mit Handy 1.7.2 oder PC 1.3.2 oder neuer gespielt hast. Für Partys brauchen alle dieselbe Version.</p>';
       } else if (s.status === 404) {
         stand = '<p class="kd-klein">Online ist noch kein Spielstand gespeichert. Melde dich im Spiel mit diesem Konto an, dann erscheint er hier.</p>';
       } else {
         throw new Error((s.json.error && s.json.error.message) || 'FEHLER');
       }
-      ziel.innerHTML = '<dl class="kd-liste">' + zeilen.map(([a, b]) => '<dt>' + a + '</dt><dd>' + b + '</dd>').join('') + '</dl>' + stand;
+      ziel.innerHTML = '<dl class="kd-liste">' + zeilen.map(([a, b]) => '<dt>' + a + '</dt><dd>' + b + '</dd>').join('') + '</dl>' + stand +
+        '<div id="kd-mehr"></div>';
       const l = $('kd-laedt');
       if (l) l.remove();
+      mehr_laden();
     } catch (e) {
       if (!sitzung) { zeigen('anmelden', 'Bitte melde dich neu an.'); return; }
       const l = $('kd-laedt');
       if (l) l.textContent = text(e);
+    }
+  }
+
+  async function mehr_laden() {
+    // Einladungen an mich und meine Partys
+    const ziel = $('kd-mehr');
+    if (!ziel) return;
+    try {
+      const [ein, partys] = await Promise.all([abfrage('einladungen', 'an', 'EQUAL', sitzung.uid), abfrage('partys', 'liste', 'ARRAY_CONTAINS', sitzung.uid)]);
+      if (!$('kd-mehr')) return;
+      const grenze = Date.now() - 7 * 86400000;
+      const offen = ein.filter(e => Number(e.zeit || 0) >= grenze);
+      let h = '<h3>Einladungen</h3>';
+      if (!offen.length) h += '<p class="kd-klein">Gerade keine. Freunde lädst du im Spiel im Tablet unter „Freunde“ ein.</p>';
+      for (const e of offen) {
+        h += '<div class="kd-zeile"><span><b>' + esc(e.von_name) + '</b> möchte mit dir befreundet sein</span>' +
+          '<span class="kd-knoepfe"><button type="button" data-ja="' + esc(e._id) + '">Annehmen</button><button type="button" data-nein="' + esc(e._id) + '">Ablehnen</button></span></div>';
+      }
+      h += '<h3>Deine Partys</h3>';
+      if (!partys.length) h += '<p class="kd-klein">Du bist in keiner Party. Gründen kannst du eine im Spiel.</p>';
+      for (const p of partys) {
+        const namen = (p.liste || []).map(u => esc((p.namen || {})[u] || '?') + (u === p.anfuehrer ? ' ★' : '')).join(', ');
+        const zuletzt = Number(p.zuletzt || 0) ? new Date(Number(p.zuletzt)).toLocaleDateString('de-AT', {dateStyle: 'medium'}) : '–';
+        h += '<div class="kd-party"><b>' + esc(p.name) + '</b><span class="kd-klein">' + namen + '<br>Zuletzt gespielt: ' + esc(zuletzt) + '</span></div>';
+      }
+      if (partys.length) h += '<p class="kd-klein">★ ist der Anführer. Spielen, verwalten und austreten geht im Spiel.</p>';
+      ziel.innerHTML = h;
+      ziel.querySelectorAll('[data-ja],[data-nein]').forEach(b => b.addEventListener('click', async () => {
+        const e = offen.find(x => x._id === (b.dataset.ja || b.dataset.nein));
+        ziel.querySelectorAll('button').forEach(x => { x.disabled = true; });
+        try {
+          if (b.dataset.ja) await annehmen(e);
+          else await schreiben([{delete: WURZEL + 'einladungen/' + e._id}]);
+          mehr_laden();
+        } catch (err) {
+          ziel.insertAdjacentHTML('afterbegin', '<p class="kd-meldung" role="alert">' + esc(text(err)) + '</p>');
+        }
+      }));
+    } catch (e) {
+      ziel.innerHTML = '<p class="kd-klein">Einladungen und Partys konnten nicht geladen werden.</p>';
     }
   }
 
